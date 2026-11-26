@@ -1,0 +1,15 @@
+Étape 1 : préparation du projet
+Java installé : OpenJDK 21.0.12.1
+Maven global : absent ; utilisation du Maven Wrapper fourni par Spring Initializr.
+Spring Boot : 3.5.0 (parent 4.2.0.RELEASE généré initialement introuvable ; corrigé).
+Dépendances applicatives : Actuator et Spring Web MVC.
+Écoute prévue : 127.0.0.1:8080
+Projet généré, démarrage non encore vérifié.
+Première tentative de build interrompue pendant le téléchargement initial de Maven.
+
+Correction du pom.xml : parent 3.5.0, spring-boot-starter-web, spring-boot-starter-actuator, spring-boot-starter-test.
+Maven lit maintenant le projet ; build en ligne arrêté pendant le téléchargement du plugin, démarrage encore non vérifié.
+
+Vérification effective : application Spring Boot 3.5.0 en cours d’exécution avec Java 21 ; écoute 127.0.0.1:8080. GET /actuator/health : HTTP 200, {"status":"UP"}. Voir 01-health.http.
+
+Capture réelle fournie par l’étudiant : rapport/figures/01-demarrage-spring-boot.png. Confirme Spring Boot 3.5.0, Java 21.0.12.1, Tomcat port 8080 et Started SecurityA02Application.

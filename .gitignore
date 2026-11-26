@@ -1,0 +1,13 @@
+# Build output and local IDE files
+**/target/
+**/.idea/
+**/.vscode/
+*.iml
+# LaTeX temporary files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+# Keep captured Maven logs as lab evidence
+!evidence/*.log

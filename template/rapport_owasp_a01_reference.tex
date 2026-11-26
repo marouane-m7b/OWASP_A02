@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm,headheight=15pt]{geometry}
+\usepackage{graphicx,xcolor,float,booktabs,array,listings,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\definecolor{accent}{RGB}{20,65,100}
+\definecolor{codebg}{RGB}{245,247,249}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Atelier 2 -- OWASP A01:2025}
+\fancyhead[R]{\small Master SDIA}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{codebg},
+frame=single,rulecolor=\color{accent},breaklines=true,columns=fullflexible,
+keepspaces=true,showstringspaces=false,upquote=true}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\capture}[2]{\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{figures/#1}
+\caption{#2}\end{figure}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}\centering
+\includegraphics[width=0.52\textwidth,height=2.5cm,keepaspectratio]{figures/enset-logo.png}\par
+\vspace{0.5cm}
+{\Large Université Hassan II de Casablanca\par}
+{\large ENSET Mohammedia\par}
+\vspace{1cm}{\Large Master SDIA\par}
+\vspace{0.7cm}\rule{\linewidth}{1pt}
+\vspace{0.6cm}
+{\Huge\bfseries\color{accent} Rapport de travaux pratiques\par}
+\vspace{0.6cm}{\LARGE OWASP A01:2025\par Broken Access Control\par}
+\vspace{0.5cm}{\Large Analyse et correction du contrôle d’accès\par}
+\vspace{0.6cm}\rule{\linewidth}{1pt}
+\vspace{1cm}{\large Module : Sécurité des services et applications\par}
+\vspace{0.8cm}
+\textbf{Réalisé par :} MAHBOUB Marouane\par
+\vfill
+{\large Année universitaire 2026--2027\par}
+{\large 19 novembre 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\tableofcontents\clearpage
+\chapter{Présentation et concepts}
+Authentification, autorisation, IDOR et escalades de privilèges.
+
+\textit{À compléter après réalisation et vérification de cette étape.}
+
+\chapter{Préparation de Juice Shop}
+Démarrage Docker, création de Client A et Client B, produits distincts dans les paniers.
+
+\textit{À compléter après réalisation et vérification de cette étape.}
+
+\chapter{Analyse des requêtes HTTP}
+Méthode, URL, statut HTTP, réponse et identifiant du panier.
+
+\textit{À compléter après réalisation et vérification de cette étape.}
+
+\chapter{Expérimentation IDOR}
+Valeur initiale de bid, modification contrôlée et captures avant/après.
+
+\textit{À compléter après réalisation et vérification de cette étape.}
+
+\chapter{Test de l’accès administrateur}
+Comportement observé et vérification des autorisations côté serveur.
+
+\textit{À compléter après réalisation et vérification de cette étape.}
+
+\chapter{Correction avec Spring Boot}
+Analyse du contrôleur, vérification du propriétaire et protection des rôles.
+
+\textit{À compléter après réalisation et vérification de cette étape.}
+
+\chapter{Mini-audit et analyse des risques}
+Résultats observés, impacts potentiels et corrections proposées.
+
+\textit{À compléter après réalisation et vérification de cette étape.}
+
+\chapter{Conclusion personnelle}
+Synthèse des apprentissages et arrêt du conteneur.
+
+\textit{À compléter après réalisation et vérification de cette étape.}
+
+\end{document}
