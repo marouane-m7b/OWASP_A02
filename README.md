@@ -10,7 +10,7 @@
 ## Progression
 - [x] Structure du travail préparée
 - [x] Java 21, Maven et projet Spring Boot
-- [ ] Endpoints hello et error-demo
+- [x] Endpoints hello et error-demo (HTTP 200 et 500 vérifiés ; captures enregistrées)
 - [ ] Messages d’erreur avant/après correction
 - [ ] Actuator avant/après correction
 - [ ] Analyse initiale des en-têtes HTTP

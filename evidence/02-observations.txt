@@ -1,0 +1,8 @@
+Étape 2 : contrôleur REST
+Compilation Java 21 : BUILD SUCCESS.
+GET /api/hello : HTTP 200 ; Application OWASP A02.
+GET /api/error-demo : HTTP 500 ; erreur JSON générique sans message interne ni stack trace.
+Configuration des erreurs détaillées pas encore activée.
+Captures demandées : 02-hello.png et 03-error-demo-initial.png.
+
+Captures réelles Postman reçues : rapport/figures/02-hello.png (200 OK) et rapport/figures/03-error-demo-initial.png (500 Internal Server Error, JSON sans détails techniques).
