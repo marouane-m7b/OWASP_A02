@@ -1,0 +1,180 @@
+{
+  "hello": {
+    "status": 401,
+    "headers": {
+      "Vary": "Origin",
+      "Set-Cookie": "[REDACTED]",
+      "WWW-Authenticate": "Basic realm=\"Realm\"",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "0",
+      "Date": "Thu, 26 Nov 2026 16:58:45 GMT",
+      "Connection": "close"
+    },
+    "body": ""
+  },
+  "error": {
+    "status": 401,
+    "headers": {
+      "Vary": "Origin",
+      "Set-Cookie": "[REDACTED]",
+      "WWW-Authenticate": "Basic realm=\"Realm\"",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "0",
+      "Date": "Thu, 26 Nov 2026 16:58:45 GMT",
+      "Connection": "close"
+    },
+    "body": ""
+  },
+  "actuator": {
+    "status": 401,
+    "headers": {
+      "Vary": "Origin",
+      "Set-Cookie": "[REDACTED]",
+      "WWW-Authenticate": "Basic realm=\"Realm\"",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "0",
+      "Date": "Thu, 26 Nov 2026 16:58:45 GMT",
+      "Connection": "close"
+    },
+    "body": ""
+  },
+  "health": {
+    "status": 200,
+    "headers": {
+      "Vary": "Origin",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Type": "application/vnd.spring-boot.actuator.v3+json",
+      "Transfer-Encoding": "chunked",
+      "Date": "Thu, 26 Nov 2026 16:58:45 GMT",
+      "Connection": "close"
+    },
+    "body": "{\"status\":\"UP\"}"
+  },
+  "info": {
+    "status": 401,
+    "headers": {
+      "Vary": "Origin",
+      "Set-Cookie": "[REDACTED]",
+      "WWW-Authenticate": "Basic realm=\"Realm\"",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "0",
+      "Date": "Thu, 26 Nov 2026 16:58:45 GMT",
+      "Connection": "close"
+    },
+    "body": ""
+  },
+  "beans": {
+    "status": 401,
+    "headers": {
+      "Vary": "Origin",
+      "Set-Cookie": "[REDACTED]",
+      "WWW-Authenticate": "Basic realm=\"Realm\"",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "0",
+      "Date": "Thu, 26 Nov 2026 16:58:45 GMT",
+      "Connection": "close"
+    },
+    "body": ""
+  },
+  "mappings": {
+    "status": 401,
+    "headers": {
+      "Vary": "Origin",
+      "Set-Cookie": "[REDACTED]",
+      "WWW-Authenticate": "Basic realm=\"Realm\"",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "0",
+      "Date": "Thu, 26 Nov 2026 16:58:46 GMT",
+      "Connection": "close"
+    },
+    "body": ""
+  },
+  "unknown": {
+    "status": 401,
+    "headers": {
+      "Vary": "Origin",
+      "Set-Cookie": "[REDACTED]",
+      "WWW-Authenticate": "Basic realm=\"Realm\"",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "0",
+      "Date": "Thu, 26 Nov 2026 16:58:46 GMT",
+      "Connection": "close"
+    },
+    "body": ""
+  },
+  "cors-allowed": {
+    "status": 200,
+    "headers": {
+      "Vary": "Origin",
+      "Access-Control-Allow-Origin": "http://localhost:5173",
+      "Access-Control-Allow-Methods": "GET",
+      "Access-Control-Max-Age": "1800",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "0",
+      "Date": "Thu, 26 Nov 2026 16:58:46 GMT",
+      "Connection": "close"
+    },
+    "body": ""
+  },
+  "cors-denied": {
+    "status": 403,
+    "headers": {
+      "Vary": "Origin",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Transfer-Encoding": "chunked",
+      "Date": "Thu, 26 Nov 2026 16:58:46 GMT",
+      "Connection": "close"
+    },
+    "body": "Invalid CORS request"
+  }
+}

@@ -6,3 +6,33 @@ Configuration des erreurs détaillées pas encore activée.
 Captures demandées : 02-hello.png et 03-error-demo-initial.png.
 
 Captures réelles Postman reçues : rapport/figures/02-hello.png (200 OK) et rapport/figures/03-error-demo-initial.png (500 Internal Server Error, JSON sans détails techniques).
+
+Capture 04 reçue : rapport/figures/04-projet.png ; arborescence VS Code et DemoController avec les deux endpoints.
+
+Capture 05 reçue : Postman HTTP 500, java.lang.IllegalStateException et trace DemoController.java:18 visibles.
+
+Capture 06a reçue : /actuator/health HTTP 200, composants diskSpace/ping/ssl, informations disque et chemin interne visibles.
+
+Captures 06b reçues : /actuator/beans HTTP 200 ; composant demoController, type Java et chemin interne visibles.
+
+Capture 06c hello reçue : /actuator/mappings HTTP 200, GET /api/hello et DemoController#hello() visibles.
+
+Capture 06c error-demo reçue : /actuator/mappings HTTP 200, GET /api/error-demo et DemoController#errorDemo() visibles.
+
+Capture 07a reçue : /api/hello HTTP 200, liste complète des huit en-têtes Postman ; CSP, X-Content-Type-Options, X-Frame-Options et Cache-Control absents.
+
+Capture 07b reçue : OPTIONS /api/hello, Origin https://example.org, Access-Control-Request-Method GET, HTTP 200 et Access-Control-Allow-Origin * visibles.
+
+Capture 08 reçue : GET /api/hello HTTP 401 Unauthorized ; en-têtes CORS désactivés. Corps vide visible ; WWW-Authenticate non affiché dans cette capture.
+
+Capture 09 reçue : GET /api/error-demo HTTP 500 ; JSON complet timestamp/status/error/path, absence de exception/trace/message.
+
+Capture 10a reçue : /actuator/health HTTP 200, corps limité à status UP, aucun détail technique.
+
+Captures 10b et 10c reçues : /actuator/beans et /actuator/mappings retournent HTTP 403, sans données de diagnostic.
+
+Captures 11 reçues : hello HTTP 200 ; X-Content-Type-Options nosniff, X-Frame-Options DENY et Cache-Control no-cache/no-store visibles.
+
+Capture 12a reçue : OPTIONS /api/hello, Origin http://localhost:5173 ; HTTP 200 et Access-Control-Allow-Origin http://localhost:5173 visibles.
+
+Capture 12b reçue : origine https://example.org, HTTP 403 et Invalid CORS request. Toutes les captures retenues sont intégrées dans le rapport de 20 pages ; compilation réussie et contrôle visuel effectué.

@@ -11,3 +11,5 @@
 *.synctex.gz
 # Keep captured Maven logs as lab evidence
 !evidence/*.log
+
+evidence/.lab.pid

@@ -1,0 +1,15 @@
+OPTIONS /api/hello
+Origin: http://localhost:5173
+Access-Control-Request-Method: GET
+
+HTTP/1.1 200
+Vary: Origin
+Access-Control-Allow-Origin: http://localhost:5173
+Access-Control-Allow-Methods: GET
+Access-Control-Max-Age: 1800
+Allow: GET, HEAD, POST, PUT, DELETE, OPTIONS, PATCH
+Content-Length: 0
+Date: Thu, 26 Nov 2026 16:57:28 GMT
+Connection: close
+
+

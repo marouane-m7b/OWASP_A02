@@ -1,0 +1,178 @@
+{
+  "hello": {
+    "status": 200,
+    "headers": {
+      "Vary": "Origin",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Type": "text/plain;charset=UTF-8",
+      "Content-Length": "21",
+      "Date": "Thu, 26 Nov 2026 16:59:31 GMT",
+      "Connection": "close"
+    },
+    "body": "Application OWASP A02"
+  },
+  "error": {
+    "status": 500,
+    "headers": {
+      "Vary": "Origin",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Type": "application/json",
+      "Transfer-Encoding": "chunked",
+      "Date": "Thu, 26 Nov 2026 16:59:31 GMT",
+      "Connection": "close"
+    },
+    "body": "{\"timestamp\":\"2026-11-26T16:59:31.434+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/error-demo\"}"
+  },
+  "actuator": {
+    "status": 403,
+    "headers": {
+      "Vary": "Origin",
+      "Set-Cookie": "[REDACTED]",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Type": "application/json",
+      "Transfer-Encoding": "chunked",
+      "Date": "Thu, 26 Nov 2026 16:59:31 GMT",
+      "Connection": "close"
+    },
+    "body": "{\"timestamp\":\"2026-11-26T16:59:31.661+00:00\",\"status\":403,\"error\":\"Forbidden\",\"path\":\"/actuator\"}"
+  },
+  "health": {
+    "status": 200,
+    "headers": {
+      "Vary": "Origin",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Type": "application/vnd.spring-boot.actuator.v3+json",
+      "Transfer-Encoding": "chunked",
+      "Date": "Thu, 26 Nov 2026 16:59:31 GMT",
+      "Connection": "close"
+    },
+    "body": "{\"status\":\"UP\"}"
+  },
+  "info": {
+    "status": 403,
+    "headers": {
+      "Vary": "Origin",
+      "Set-Cookie": "[REDACTED]",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Type": "application/json",
+      "Transfer-Encoding": "chunked",
+      "Date": "Thu, 26 Nov 2026 16:59:31 GMT",
+      "Connection": "close"
+    },
+    "body": "{\"timestamp\":\"2026-11-26T16:59:31.791+00:00\",\"status\":403,\"error\":\"Forbidden\",\"path\":\"/actuator/info\"}"
+  },
+  "beans": {
+    "status": 403,
+    "headers": {
+      "Vary": "Origin",
+      "Set-Cookie": "[REDACTED]",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Type": "application/json",
+      "Transfer-Encoding": "chunked",
+      "Date": "Thu, 26 Nov 2026 16:59:31 GMT",
+      "Connection": "close"
+    },
+    "body": "{\"timestamp\":\"2026-11-26T16:59:31.811+00:00\",\"status\":403,\"error\":\"Forbidden\",\"path\":\"/actuator/beans\"}"
+  },
+  "mappings": {
+    "status": 403,
+    "headers": {
+      "Vary": "Origin",
+      "Set-Cookie": "[REDACTED]",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Type": "application/json",
+      "Transfer-Encoding": "chunked",
+      "Date": "Thu, 26 Nov 2026 16:59:31 GMT",
+      "Connection": "close"
+    },
+    "body": "{\"timestamp\":\"2026-11-26T16:59:31.831+00:00\",\"status\":403,\"error\":\"Forbidden\",\"path\":\"/actuator/mappings\"}"
+  },
+  "unknown": {
+    "status": 403,
+    "headers": {
+      "Vary": "Origin",
+      "Set-Cookie": "[REDACTED]",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Type": "application/json",
+      "Transfer-Encoding": "chunked",
+      "Date": "Thu, 26 Nov 2026 16:59:31 GMT",
+      "Connection": "close"
+    },
+    "body": "{\"timestamp\":\"2026-11-26T16:59:31.840+00:00\",\"status\":403,\"error\":\"Forbidden\",\"path\":\"/not-allowed\"}"
+  },
+  "cors-allowed": {
+    "status": 200,
+    "headers": {
+      "Vary": "Origin",
+      "Access-Control-Allow-Origin": "http://localhost:5173",
+      "Access-Control-Allow-Methods": "GET",
+      "Access-Control-Max-Age": "1800",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "0",
+      "Date": "Thu, 26 Nov 2026 16:59:31 GMT",
+      "Connection": "close"
+    },
+    "body": ""
+  },
+  "cors-denied": {
+    "status": 403,
+    "headers": {
+      "Vary": "Origin",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Frame-Options": "DENY",
+      "Transfer-Encoding": "chunked",
+      "Date": "Thu, 26 Nov 2026 16:59:31 GMT",
+      "Connection": "close"
+    },
+    "body": "Invalid CORS request"
+  }
+}

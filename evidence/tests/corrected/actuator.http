@@ -1,0 +1,9 @@
+GET /actuator
+
+HTTP/1.1 200
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+Transfer-Encoding: chunked
+Date: Thu, 26 Nov 2026 16:57:28 GMT
+Connection: close
+
+{"_links":{"self":{"href":"http://127.0.0.1:8080/actuator","templated":false},"health":{"href":"http://127.0.0.1:8080/actuator/health","templated":false},"health-path":{"href":"http://127.0.0.1:8080/actuator/health/{*path}","templated":true}}}

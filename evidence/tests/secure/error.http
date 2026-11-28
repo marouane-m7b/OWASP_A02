@@ -1,0 +1,16 @@
+GET /api/error-demo
+
+HTTP/1.1 500
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Thu, 26 Nov 2026 16:59:31 GMT
+Connection: close
+
+{"timestamp":"2026-11-26T16:59:31.434+00:00","status":500,"error":"Internal Server Error","path":"/api/error-demo"}

@@ -1,0 +1,362 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.1cm,headheight=15pt]{geometry}
+\usepackage{graphicx,xcolor,float,booktabs,array,listings,fancyhdr,longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\definecolor{accent}{RGB}{20,65,100}
+\definecolor{codebg}{RGB}{245,247,249}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Atelier 3 -- OWASP A02:2025}
+\fancyhead[R]{\small Master SDIA}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{codebg},frame=single,
+rulecolor=\color{accent},breaklines=true,columns=fullflexible,keepspaces=true,
+showstringspaces=false}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\newcommand{\capture}[2]{\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.33\textheight,keepaspectratio]{figures/#1}
+\caption{#2}\end{figure}}
+\newcommand{\codefile}[1]{\lstinputlisting{../security-a02/src/main/#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}\centering
+\includegraphics[width=0.52\textwidth,height=2.5cm,keepaspectratio]{figures/enset-logo.png}\par
+\vspace{0.5cm}
+{\Large Université Hassan II de Casablanca\par}
+{\large ENSET Mohammedia\par}
+\vspace{1cm}{\Large Master SDIA\par}
+\vspace{0.7cm}\rule{\linewidth}{1pt}
+\vspace{0.6cm}
+{\Huge\bfseries\color{accent} Rapport de travaux pratiques\par}
+\vspace{0.6cm}{\LARGE OWASP A02:2025\par Security Misconfiguration\par}
+\vspace{0.5cm}{\Large Analyse, expérimentation et correction\par des erreurs de configuration de sécurité\par}
+\vspace{0.6cm}\rule{\linewidth}{1pt}
+\vspace{1cm}{\large Module : Sécurité des systèmes distribués\par}
+\vspace{0.8cm}\textbf{Réalisé par :} MAHBOUB Marouane\par
+\vspace{0.4cm}\textbf{Encadré par :} Pr. Abdelmajid BOUSSELHAM\par
+\vfill
+{\large Année universitaire 2026--2027\par}
+{\large 26 novembre 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\vfill
+\textbf{Périmètre du travail.} Application pédagogique exécutée exclusivement sur
+\texttt{127.0.0.1:8080}. Les captures intégrées proviennent des manipulations effectuées
+avec le terminal, VS Code et Postman. Les réponses HTTP brutes sont conservées dans
+\texttt{evidence/tests/}. Les observations et les résultats attendus sont distingués
+par les tests effectivement exécutés.
+\clearpage
+\section{Contexte et environnement}
+\subsection{Objectif de l'atelier}
+Une application peut divulguer des informations ou exposer des fonctionnalités sensibles
+à cause de sa configuration, même lorsque son code métier est simple. L'atelier étudie
+les messages d'erreur, les endpoints de diagnostic, les en-têtes HTTP, CORS et les règles
+d'accès. Le durcissement consiste à réduire la surface d'attaque et à appliquer le principe
+du moindre privilège aux fonctionnalités exposées.
+
+\begin{tabular}{p{0.31\linewidth}p{0.61\linewidth}}
+\toprule Élément & Environnement utilisé \\\midrule
+Système & Ubuntu, machine HP EliteBook 830 G5 \\
+Java & OpenJDK 21.0.12.1 \\
+Projet & Maven, groupe \texttt{ma.enset}, artefact \texttt{security-a02} \\
+Framework & Spring Boot 3.5.0 ; Tomcat embarqué 10.1.41 \\
+Outils & Maven Wrapper, VS Code, Postman, terminal et curl \\
+Dépendances & Spring Web, Actuator, puis Spring Security \\
+Adresse & \texttt{http://localhost:8080}, écoute sur \texttt{127.0.0.1} \\\bottomrule
+\end{tabular}
+
+Le projet a été généré avec Spring Initializr. Le parent initial
+\texttt{4.2.0.RELEASE} n'étant pas résolu par Maven Central, le projet a été corrigé pour
+utiliser Spring Boot 3.5.0. Le Maven Wrapper permet l'exécution sans installation globale
+de Maven. La compilation a ensuite abouti à \texttt{BUILD SUCCESS}.
+\capture{01-demarrage-spring-boot.png}{Démarrage réussi de Spring Boot avec Java 21 et Tomcat sur le port 8080.}
+\clearpage
+\section{Projet et endpoints REST}
+Le contrôleur \texttt{DemoController} expose deux routes GET sous le préfixe
+\texttt{/api}. L'annotation \texttt{@RestController} écrit directement le résultat dans
+la réponse HTTP. La seconde route lance volontairement une exception ; elle sert à
+comparer la divulgation d'informations avant et après correction.
+\capture{04-projet.png}{Arborescence du projet et implémentation des deux endpoints dans VS Code.}
+\codefile{java/ma/enset/security_a02/DemoController.java}
+\clearpage
+\subsection{Vérification initiale}
+\begin{tabular}{p{0.35\linewidth}p{0.13\linewidth}p{0.43\linewidth}}
+\toprule Requête & HTTP & Résultat observé \\\midrule
+\texttt{GET /api/hello} & 200 & \texttt{Application OWASP A02} \\
+\texttt{GET /api/error-demo} & 500 & Erreur JSON générique par défaut \\\bottomrule
+\end{tabular}
+
+À ce stade, la configuration détaillée des erreurs n'est pas encore activée.
+L'exception produit bien une erreur serveur, sans afficher sa classe ni sa trace au client.
+\capture{02-hello.png}{Réponse initiale du endpoint hello : HTTP 200.}
+\capture{03-error-demo-initial.png}{Exception volontaire : HTTP 500 avec réponse générique initiale.}
+\clearpage
+\section{Messages d'erreur : divulgation et correction}
+\subsection{Configuration et impact}
+Les paramètres suivants activent volontairement les informations détaillées :
+\begin{lstlisting}
+server.error.include-message=always
+server.error.include-stacktrace=always
+server.error.include-exception=true
+\end{lstlisting}
+Le test \texttt{GET /api/error-demo} retourne HTTP 500 et les champs
+\texttt{exception}, \texttt{trace} et \texttt{message}. La capture révèle
+\texttt{java.lang.IllegalStateException}, le package de l'application, le nom du
+contrôleur, la méthode et la ligne \texttt{DemoController.java:18}. Ces informations
+facilitent la reconnaissance technique de l'application.
+\capture{05-erreur-detaillee.png}{Erreur détaillée exposant la classe de l'exception et la stack trace.}
+La correction consiste à remplacer ces paramètres par :
+\begin{lstlisting}
+server.error.include-message=never
+server.error.include-stacktrace=never
+server.error.include-exception=false
+\end{lstlisting}
+Les détails restent disponibles dans les journaux du serveur pour le diagnostic ;
+ils ne sont plus transmis au client.
+\clearpage
+\subsection{Vérification après correction}
+\capture{09-erreur-corrigee.png}{Après correction, l'erreur reste HTTP 500 mais les détails techniques disparaissent.}
+La réponse contient uniquement \texttt{timestamp}, \texttt{status}, \texttt{error} et
+\texttt{path}. Les champs \texttt{message}, \texttt{exception} et \texttt{trace} ne sont
+plus présents. Le statut 500 est conservé car l'exception reste volontairement déclenchée :
+la correction traite la divulgation d'informations, sans masquer la nature de l'échec HTTP.
+
+\begin{tabular}{p{0.35\linewidth}p{0.25\linewidth}p{0.28\linewidth}}
+\toprule Élément & Avant & Après \\\midrule
+Statut HTTP & 500 & 500 \\
+Classe d'exception & Visible & Absente \\
+Trace d'exécution & Visible & Absente \\
+Message interne & Visible & Absent \\
+Informations générales & Présentes & Présentes \\\bottomrule
+\end{tabular}
+\clearpage
+\section{Spring Boot Actuator}
+\subsection{Exposition excessive}
+La configuration pédagogique expose \texttt{health}, \texttt{info}, \texttt{beans} et
+\texttt{mappings}, avec les détails de santé :
+\begin{lstlisting}
+management.endpoints.web.exposure.include=health,info,beans,mappings
+management.endpoint.health.show-details=always
+\end{lstlisting}
+Les requêtes vers \texttt{/actuator}, \texttt{/actuator/health},
+\texttt{/actuator/info}, \texttt{/actuator/beans} et \texttt{/actuator/mappings}
+retournent HTTP 200 lors des tests. La santé divulgue des informations sur le disque,
+l'espace libre et le chemin de travail. Les beans exposent les composants Spring,
+leurs types et leurs dépendances.
+\capture{06a-actuator-health-detaille.png}{Santé détaillée : composants et chemin interne accessibles sans authentification.}
+\capture{06b-actuator-beans.png}{Accès public à la liste des composants Spring : HTTP 200.}
+\clearpage
+\subsection{Composants et routes identifiés}
+Le composant \texttt{demoController} révèle son type
+\texttt{ma.enset.security\_a02.DemoController}, sa portée singleton et le chemin
+interne de sa classe compilée. Un autre composant observé est
+\texttt{endpointCachingOperationInvokerAdvisor}. Le résultat mappings décrit les
+méthodes HTTP, chemins et handlers de l'application.
+\capture{06b-actuator-demo-controller.png}{Détails du bean demoController : type Java, ressource et dépendances.}
+\capture{06c-mappings-hello.png}{Identification de GET /api/hello et du handler DemoController\#hello().}
+\clearpage
+\capture{06c-mappings-error-demo.png}{Identification de GET /api/error-demo et du handler DemoController\#errorDemo().}
+\subsection{Réduction de l'exposition}
+La configuration est réduite à :
+\begin{lstlisting}
+management.endpoints.web.exposure.include=health
+management.endpoint.health.show-details=never
+\end{lstlisting}
+Sans Spring Security, les tests archivés du stade corrigé retournent 404 pour
+\texttt{beans}, \texttt{info} et \texttt{mappings}, car ces endpoints ne sont plus exposés.
+Après activation de la chaîne de sécurité finale, ces URL retournent 403 : elles sont
+également refusées par la règle générale de contrôle d'accès.
+\capture{10a-health-corrige.png}{La santé reste publique, mais ne retourne plus que status UP.}
+\clearpage
+\subsection{Vérification des diagnostics après durcissement}
+\capture{10b-beans-refuse.png}{GET /actuator/beans refusé avec HTTP 403 dans la configuration finale.}
+\capture{10c-mappings-refuse.png}{GET /actuator/mappings refusé avec HTTP 403 dans la configuration finale.}
+\begin{tabular}{p{0.35\linewidth}ccc}
+\toprule URL & Exposée & Réduite seule & Finale \\\midrule
+\texttt{/actuator/health} & 200 & 200 & 200 \\
+\texttt{/actuator/beans} & 200 & 404 & 403 \\
+\texttt{/actuator/mappings} & 200 & 404 & 403 \\
+\texttt{/actuator/info} & 200 & 404 & 403 \\\bottomrule
+\end{tabular}
+\clearpage
+\section{En-têtes HTTP et Spring Security}
+\subsection{Observation initiale et comportement par défaut}
+Avant l'activation de Spring Security, la réponse hello ne contient ni
+\texttt{X-Content-Type-Options}, ni \texttt{X-Frame-Options}, ni \texttt{Cache-Control},
+ni \texttt{Content-Security-Policy}. La capture permet d'examiner la liste complète
+des en-têtes retournés.
+\capture{07a-headers-avant.png}{En-têtes HTTP avant durcissement : absence des quatre en-têtes recherchés.}
+Après ajout de \texttt{spring-boot-starter-security}, sans chaîne personnalisée,
+\texttt{GET /api/hello} sans authentification retourne HTTP 401. Le test brut enregistré
+contient également \texttt{WWW-Authenticate: Basic realm="Realm"}.
+\capture{08-security-defaut.png}{Spring Security protège hello par défaut : HTTP 401 sans authentification.}
+\clearpage
+\subsection{Configuration explicite des accès}
+La configuration finale conserve publics les endpoints de démonstration et la santé,
+et refuse les autres URL. CORS utilise la configuration Spring MVC.
+\codefile{java/ma/enset/security_a02/SecurityConfig.java}
+\textbf{Gestion des erreurs.} La règle sur \texttt{DispatcherType.ERROR} permet au
+dispatch interne de Spring Boot de rendre l'erreur générique en conservant HTTP 500.
+Elle ne donne pas accès aux URL de diagnostic lors d'une requête normale.
+
+Le profil \texttt{secure} désactive la création automatique du compte utilisateur de
+démonstration, car aucune connexion n'est nécessaire pour les routes publiques du laboratoire.
+Les autres accès sont refusés. Cette configuration pédagogique ne remplace pas une stratégie
+d'authentification et d'autorisation pour une API privée en production.
+\clearpage
+\subsection{En-têtes après intégration}
+\capture{11a-hello-apres.png}{Le endpoint hello reste fonctionnel et public après configuration des accès.}
+\capture{11b-headers-apres.png}{En-têtes ajoutés par Spring Security : nosniff, DENY et directives de cache.}
+\begin{tabular}{p{0.40\linewidth}p{0.14\linewidth}p{0.36\linewidth}}
+\toprule En-tête & Avant & Après \\\midrule
+\texttt{X-Content-Type-Options} & Absent & \texttt{nosniff} \\
+\texttt{X-Frame-Options} & Absent & \texttt{DENY} \\
+\texttt{Cache-Control} & Absent & \texttt{no-cache, no-store, max-age=0, must-revalidate} \\
+\texttt{Content-Security-Policy} & Absente & Absente \\\bottomrule
+\end{tabular}
+\clearpage
+\subsection{Interprétation des en-têtes}
+\texttt{nosniff} limite l'interprétation incorrecte du type de contenu.
+\texttt{DENY} interdit l'affichage dans une iframe. Les directives de cache empêchent
+le stockage des réponses selon les règles envoyées au client.
+
+Spring Security n'ajoute pas automatiquement une politique CSP adaptée à l'application.
+Aucune CSP n'a été définie dans ce laboratoire REST ; son absence n'établit pas à elle
+seule une vulnérabilité exploitable. HSTS n'est pas attendu sur cette connexion HTTP
+locale, car il concerne les connexions HTTPS.
+
+\section{Configuration CORS}
+\subsection{Origines et requête de pré-vérification}
+Une origine comprend le protocole, l'hôte et le port. Ainsi,
+\texttt{http://localhost:5173} est différent de \texttt{http://localhost:8080}.
+Une requête OPTIONS avec \texttt{Origin} et \texttt{Access-Control-Request-Method}
+permet de simuler la pré-vérification du navigateur. Un simple OPTIONS sans ces en-têtes
+ne suffit pas à démontrer le comportement CORS.
+
+Dans le profil vulnérable, l'origine autorisée vaut \texttt{*}. Le serveur accepte donc
+la pré-vérification provenant de \texttt{https://example.org} avec HTTP 200 et
+\texttt{Access-Control-Allow-Origin: *}.
+\capture{07b-cors-permissif.png}{Pré-vérification CORS permissive : origine externe acceptée avec le caractère *.}
+\clearpage
+\subsection{Restriction et vérification des deux origines}
+Le paramètre final vaut \texttt{lab.cors.allowed-origin=http://localhost:5173}.
+La classe \texttt{CorsConfig} applique cette origine aux routes \texttt{/api/**} et
+n'autorise que la méthode GET pour les échanges CORS.
+\capture{12a-cors-autorise.png}{Origine autorisée localhost:5173 : HTTP 200 avec l'origine exacte dans la réponse.}
+\capture{12b-cors-refuse.png}{Origine externe example.org : HTTP 403 et message Invalid CORS request.}
+CORS contrôle la lecture cross-origin par le navigateur ; il ne remplace pas les
+contrôles d'accès du serveur. Une politique permissive doit être évaluée selon les données
+et l'authentification. Ce laboratoire ne démontre aucune exfiltration de données sensibles.
+\clearpage
+\section{Configurations corrigées et reproductibilité}
+\subsection{Configuration principale}
+\codefile{resources/application.properties}
+Le profil sécurisé est utilisé par défaut. L'application écoute uniquement sur l'interface
+locale. Les configurations vulnérables sont isolées dans un profil pédagogique et ne doivent
+pas être activées sur un serveur public.
+\subsection{Configuration CORS}
+\codefile{java/ma/enset/security_a02/CorsConfig.java}
+\clearpage
+\subsection{Profils et commandes directes}
+\begin{tabular}{p{0.30\linewidth}p{0.61\linewidth}}
+\toprule Profil & Rôle \\\midrule
+\texttt{presecurity,vulnerable} & Erreurs détaillées, Actuator exposé, CORS ouvert ; auto-configuration Security exclue. \\
+\texttt{presecurity} & Erreurs masquées, santé seule, CORS restreint ; sans protection Security. \\
+\texttt{security-default} & Comportement de Spring Security sans chaîne personnalisée. \\
+\texttt{secure} & Configuration finale avec règles d'accès et en-têtes de sécurité. \\\bottomrule
+\end{tabular}
+
+Pour lancer la configuration finale :
+\begin{lstlisting}
+cd ~/Desktop/Security/OWASP_A02/security-a02
+./mvnw spring-boot:run -Dspring-boot.run.profiles=secure
+\end{lstlisting}
+Pour changer de profil, arrêter l'instance en cours avec Ctrl+C avant de relancer la commande,
+afin d'éviter un conflit sur le port 8080. Le code 143 observé lors d'un arrêt par SIGTERM
+correspond à l'interruption du processus, et non à une erreur de compilation.
+
+Exemples de vérification directe :
+\begin{lstlisting}
+curl -i http://localhost:8080/api/hello
+curl -i http://localhost:8080/api/error-demo
+curl -i http://localhost:8080/actuator/health
+curl -i http://localhost:8080/actuator/beans
+curl -i -X OPTIONS http://localhost:8080/api/hello \
+  -H "Origin: http://localhost:5173" \
+  -H "Access-Control-Request-Method: GET"
+curl -i -X OPTIONS http://localhost:8080/api/hello \
+  -H "Origin: https://example.org" \
+  -H "Access-Control-Request-Method: GET"
+\end{lstlisting}
+Les stades \texttt{vulnerable} et \texttt{corrected} ont été testés avant l'ajout de la
+dépendance Security. Le profil \texttt{presecurity} permet ensuite de reproduire cette
+absence de protection sans retirer la dépendance du projet.
+\clearpage
+\section{Mini-audit et vérification finale}
+\subsection{Tableau récapitulatif}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.19\linewidth}p{0.33\linewidth}p{0.38\linewidth}}
+\toprule Élément & Problème observé & Correction et vérification \\\midrule
+Messages d'erreur & Classe Java, trace et message interne divulgués. & Paramètres include-* désactivés ; HTTP 500 générique sans détails. \\
+Actuator & Composants, routes et informations disque exposés. & Seul health exposé sans détails ; beans/mappings : 404 sans Security, 403 avec la chaîne finale. \\
+En-têtes HTTP & Absence de nosniff, DENY et directives de cache. & Ajout de Spring Security ; présence des trois protections vérifiée. CSP non configurée. \\
+CORS & Toutes les origines acceptées avec *. & Origine limitée à localhost:5173 ; 200 autorisée et 403 refusée. \\
+Contrôle des accès & API et diagnostics publics au stade initial. & API de démonstration et santé publiques, autres URL refusées par denyAll. \\\bottomrule
+\end{tabular}
+\subsection{Résultats finaux observés}
+\begin{tabular}{p{0.52\linewidth}p{0.38\linewidth}}
+\toprule Test & Résultat final \\\midrule
+GET /api/hello & 200, texte attendu \\
+GET /api/error-demo & 500, aucun détail technique \\
+GET /actuator/health & 200, uniquement status UP \\
+GET /actuator/beans et /mappings & 403, diagnostic inaccessible \\
+GET /not-allowed & 403 \\
+Pré-vérification localhost:5173 & 200, origine exacte autorisée \\
+Pré-vérification example.org & 403, origine refusée \\
+En-têtes nosniff / DENY / cache & Présents \\\bottomrule
+\end{tabular}
+
+Quarante réponses HTTP ont été enregistrées sur quatre stades : vulnérable, corrigé sans
+Security, Security par défaut et sécurisé. Le script de vérification des preuves archivées
+confirme les statuts, les champs d'erreur, les origines CORS et les en-têtes. Il complète
+les captures Postman ; il ne constitue pas une certification de sécurité de l'application.
+\clearpage
+\section{Conclusion personnelle}
+Cet atelier m'a permis de relier les paramètres de configuration aux réponses réellement
+observées par un client HTTP. J'ai constaté qu'une exception volontaire peut exposer le
+nom d'une classe, une méthode et une ligne de code lorsque les erreurs détaillées sont
+activées. La comparaison avant et après correction montre qu'il est possible de conserver
+un statut HTTP utile sans divulguer ces informations au client.
+
+J'ai également appris à examiner les endpoints Actuator et à distinguer la limitation
+de leur exposition du contrôle d'accès ajouté par Spring Security. Les résultats 404
+sans exposition Web et 403 après application des règles d'accès correspondent à deux
+mécanismes différents. La santé publique peut rester utile tout en masquant les détails
+sur l'environnement.
+
+Enfin, les tests CORS m'ont permis de comprendre le rôle des en-têtes de pré-vérification
+et la nécessité de vérifier séparément une origine autorisée et une origine refusée.
+La présence d'en-têtes de sécurité doit elle aussi être vérifiée sur les réponses effectives.
+Je retiens qu'une correction de configuration doit toujours être accompagnée d'un nouveau
+test et d'une comparaison avec l'état initial.
+
+La configuration obtenue répond au périmètre pédagogique de l'atelier. Pour une application
+privée en production, il resterait notamment à définir une authentification adaptée,
+les autorisations métier, l'utilisation d'HTTPS et les politiques de contenu pertinentes.
+
+\subsection*{Documents et preuves}
+\begin{itemize}
+\item Sujet : \textit{Atelier pratique n° 3, OWASP A02:2025 -- Security Misconfiguration}, ENSET Mohammedia, module Sécurité des applications, 17 pages.
+\item Sources applicatives : \texttt{security-a02/src/main/}.
+\item Réponses brutes : \texttt{evidence/tests/}, regroupées par stade.
+\item Captures originales : \texttt{rapport/figures/}.
+\item Vérification des preuves : \texttt{python3 scripts/verify.py}.
+\end{itemize}
+\end{document}
